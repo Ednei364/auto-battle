@@ -11,7 +11,7 @@ object Layout {
     const val ENVIAR_X = 746; const val ENVIAR_Y = 433
     /** pontos onde costumam estar os inimigos (testados em ordem ate o turno acabar) */
     val alvos = listOf(700 to 250, 850 to 150, 930 to 330, 770 to 340, 890 to 250, 960 to 200)
-    const val LIM_VEZ = 28
-    const val LIM_TELA = 20
+    const val LIM_VEZ = 16
+    const val LIM_TELA = 14
     const val LIM_HEROI = 10
 }
