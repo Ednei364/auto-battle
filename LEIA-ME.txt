@@ -1,0 +1,16 @@
+AUTO BATTLE MOBILE - como gerar e usar
+
+GERAR O APK (sem instalar nada no PC)
+1. Crie um repositorio no GitHub e envie esta pasta inteira (inclusive .github).
+2. Aba Actions > "Gerar APK" > Run workflow. Ao terminar, baixe AutoBattleMobile-apk (app-debug.apk).
+3. Instale no celular (permita "fontes desconhecidas").
+
+USAR
+1. Abra o app. Toque em 1 (sobreposicao) e 2 (ative "Auto Battle Mobile" em Acessibilidade).
+2. Opcional: 3 importa seu config.json (equipe e ordens).  Ou escreva os nomes da equipe em INGLES, separados por virgula (ex.: Cyclops, Deadpool, Black Widow).
+3. Toque em 4 e aceite a captura de tela. Abra o jogo.
+4. No painel flutuante: na vez de cada heroi toque REG e escolha o nome dele (1 vez por heroi).
+5. Toque em ▶. ■ para. ✕ fecha.
+
+O QUE ELE FAZ HOJE: joga a batalha (rotacao/nota), recarrega energia, toca CONTINUAR na vitoria e ENVIAR no aviso de infiltrador.
+Medidas feitas no seu video (celular em pe, jogo na faixa do meio, 1080 de largura).
