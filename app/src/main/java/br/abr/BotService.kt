@@ -32,6 +32,7 @@ class BotService : Service() {
     private val herois = mutableMapOf<String, Pair<IntArray, HeroBrain>>()   // nome -> (assinatura do retrato, cerebro)
     private var emTurno = false
     private var registrar: String? = null
+    private var vd: android.hardware.display.VirtualDisplay? = null
 
     override fun onBind(i: Intent?): IBinder? = null
 
@@ -46,7 +47,7 @@ class BotService : Service() {
         val b = getSystemService(WindowManager::class.java).currentWindowMetrics.bounds
         W = b.width(); H = b.height()
         reader = ImageReader.newInstance(W, H, PixelFormat.RGBA_8888, 2)
-        proj!!.createVirtualDisplay("abr", W, H, resources.displayMetrics.densityDpi,
+        vd = proj!!.createVirtualDisplay("abr", W, H, resources.displayMetrics.densityDpi,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, reader!!.surface, null, null)
         dados = GameData(this)
         for (n in listOf("vez", "continuar", "enviar"))
@@ -77,7 +78,17 @@ class BotService : Service() {
     }
 
     // ---------- captura ----------
+    private fun ajustarTamanho() {
+        val p = android.graphics.Point()
+        @Suppress("DEPRECATION") getSystemService(DisplayManager::class.java).getDisplay(0).getRealSize(p)
+        if (p.x == W && p.y == H) return
+        W = p.x; H = p.y; topo = -1
+        reader?.close(); reader = ImageReader.newInstance(W, H, PixelFormat.RGBA_8888, 2)
+        vd?.resize(W, H, resources.displayMetrics.densityDpi); vd?.surface = reader!!.surface
+        Thread.sleep(400)
+    }
     private fun frame(): Bitmap? {
+        ajustarTamanho()
         val img = reader?.acquireLatestImage() ?: return null
         try {
             val p = img.planes[0]; val rs = p.rowStride / p.pixelStride
@@ -120,7 +131,7 @@ class BotService : Service() {
                 suaVez(b) -> turno(b)
                 casa(b, "continuar", Layout.CONTINUAR_X, Layout.CONTINUAR_Y, Layout.LIM_TELA) -> { st("Continuar"); tocar(Layout.CONTINUAR_X, Layout.CONTINUAR_Y); emTurno = false; Thread.sleep(2000) }
                 casa(b, "enviar", Layout.ENVIAR_X, Layout.ENVIAR_Y, Layout.LIM_TELA) -> { st("Enviar"); tocar(Layout.ENVIAR_X, Layout.ENVIAR_Y); Thread.sleep(2500) }
-                else -> { emTurno = false; Thread.sleep(600) }
+                else -> { emTurno = false; st("Vendo a tela... vez=${Sig.dif(Sig.de(b, Layout.VEZ_X, Layout.BARRA_Y), tpl["vez"]!!)} (precisa <${Layout.LIM_VEZ}) faixa=${b.width}x${b.height}"); Thread.sleep(600) }
             }
         }
     }
