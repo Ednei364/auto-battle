@@ -88,10 +88,7 @@ object Sig {
         }
         return out
     }
-    fun de(b: Bitmap, cx: Int, cy: Int): IntArray {
-        val x0 = (cx - R).coerceIn(0, b.width - 2 * R); val y0 = (cy - R).coerceIn(0, b.height - 2 * R)
-        val px = IntArray(64 * 64); b.getPixels(px, 0, 64, x0, y0, 64, 64); return bloco(px)
-    }
+    fun de(b: Bitmap, cx: Int, cy: Int): IntArray = retrato(b, cx, cy)
     /** Retrato do heroi: bloco 32x32 em 4x4 celulas (painel inferior esquerdo, fixo na sua vez). */
     fun retrato(b: Bitmap, cx: Int, cy: Int): IntArray {
         val x0 = (cx - 16).coerceIn(0, b.width - 32); val y0 = (cy - 16).coerceIn(0, b.height - 32)
@@ -104,6 +101,6 @@ object Sig {
         }
         return out
     }
-    fun doModelo(b: Bitmap): IntArray { val px = IntArray(64 * 64); b.getPixels(px, 0, 64, 0, 0, 64, 64); return bloco(px) }
+    fun doModelo(b: Bitmap): IntArray = retrato(b, b.width / 2, b.height / 2)
     fun dif(a: IntArray, b: IntArray) = a.indices.sumOf { kotlin.math.abs(a[it] - b[it]) } / a.size
 }
